@@ -4,103 +4,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI PPTX Generator Pro - Pembuat presentasi otomatis">
+  <meta name="theme-color" content="#111b35">
   <title>AI PPTX Generator Pro</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo">P</div>
-      <div>
-        <h2>AI PPTX Generator</h2>
-        <small>PRO STUDIO</small>
-      </div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">P</div>
+    <div>
+      <h2>AI PPTX Generator</h2>
+      <small>PRO STUDIO</small>
     </div>
-    <span class="status">● ONLINE</span>
-  </header>
+  </div>
+  <span class="status">● READY</span>
+</header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="eyebrow">✦ PRESENTATION POWERED</span>
-      <h1>Buat Presentasi<br><span>Lebih Cepat.</span></h1>
-      <p>Buat rancangan presentasi profesional dan ekspor menjadi file PowerPoint.</p>
-    </section>
+<main class="container">
 
-    <section class="panel">
-      <h2>Mulai Presentasi Baru</h2>
-      <p class="muted">Masukkan informasi presentasi kamu.</p>
+  <section class="hero">
+    <span class="eyebrow">✦ PRESENTATION STUDIO</span>
+    <h1>Buat Presentasi<br><span>Lebih Cepat.</span></h1>
+    <p>Buat rancangan slide dan unduh presentasi PowerPoint dengan mudah.</p>
+  </section>
 
-      <form id="generatorForm">
-        <label for="topic">Topik Presentasi</label>
-        <textarea id="topic" placeholder="Contoh: Perkembangan teknologi kecerdasan buatan di dunia pendidikan..." required></textarea>
+  <section class="panel">
+    <h2>Mulai Presentasi Baru</h2>
+    <p class="muted">Lengkapi informasi presentasi kamu.</p>
 
-        <div class="fields">
-          <div>
-            <label for="slideCount">Jumlah Slide</label>
-            <select id="slideCount">
-              <option value="5">5 Slide</option>
-              <option value="8" selected>8 Slide</option>
-              <option value="10">10 Slide</option>
-              <option value="15">15 Slide</option>
-              <option value="20">20 Slide</option>
-            </select>
-          </div>
-          <div>
-            <label for="theme">Tema Desain</label>
-            <select id="theme">
-              <option value="blue">Corporate Blue</option>
-              <option value="dark">Modern Dark</option>
-              <option value="green">Fresh Green</option>
-              <option value="purple">Creative Purple</option>
-            </select>
-          </div>
-        </div>
+    <form id="generatorForm">
 
-        <label for="audience">Target Audiens</label>
-        <select id="audience">
-          <option value="Umum">Umum</option>
-          <option value="Pelajar dan Mahasiswa">Pelajar dan Mahasiswa</option>
-          <option value="Profesional">Profesional</option>
-          <option value="Bisnis">Bisnis</option>
-        </select>
+      <label for="topic">Topik Presentasi</label>
+      <textarea
+        id="topic"
+        placeholder="Contoh: Perkembangan teknologi pendidikan di Indonesia"
+        required
+      ></textarea>
 
-        <button type="submit" id="generateBtn">
-          ✦ Buat Presentasi
-        </button>
-      </form>
-
-      <div id="loading" class="loading hidden">
-        <div class="spinner"></div>
-        <p>Menyiapkan presentasi...</p>
-      </div>
-    </section>
-
-    <section id="result" class="panel hidden">
-      <div class="result-heading">
+      <div class="fields">
         <div>
-          <h2>Hasil Presentasi</h2>
-          <p class="muted" id="resultInfo"></p>
+          <label for="slideCount">Jumlah Slide</label>
+          <select id="slideCount">
+            <option value="5">5 Slide</option>
+            <option value="8" selected>8 Slide</option>
+            <option value="10">10 Slide</option>
+            <option value="15">15 Slide</option>
+            <option value="20">20 Slide</option>
+          </select>
         </div>
-        <span class="status">SIAP</span>
+
+        <div>
+          <label for="theme">Tema Desain</label>
+          <select id="theme">
+            <option value="blue">Corporate Blue</option>
+            <option value="dark">Modern Dark</option>
+            <option value="green">Fresh Green</option>
+            <option value="purple">Creative Purple</option>
+          </select>
+        </div>
       </div>
-      <div id="slideList"></div>
-      <button id="downloadBtn" class="download">
-        ↓ Unduh PowerPoint (.pptx)
+
+      <label for="audience">Target Audiens</label>
+      <select id="audience">
+        <option value="Umum">Umum</option>
+        <option value="Pelajar dan Mahasiswa">Pelajar dan Mahasiswa</option>
+        <option value="Profesional">Profesional</option>
+        <option value="Bisnis">Bisnis</option>
+      </select>
+
+      <button type="submit" id="generateBtn">
+        ✦ BUAT PRESENTASI
       </button>
-    </section>
 
-    <p class="disclaimer">
-      Versi awal generator. Pembuatan materi otomatis berbasis AI
-      akan diaktifkan setelah integrasi API selesai.
-    </p>
-  </main>
+    </form>
 
-  <footer>
-    AI PPTX Generator Pro © 2026
-  </footer>
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Menyusun slide presentasi...</p>
+    </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
-  <script src="app.js"></script>
+    <p id="errorMessage" class="error hidden"></p>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <h2>Hasil Presentasi</h2>
+    <p id="resultInfo" class="muted"></p>
+
+    <div id="slideList"></div>
+
+    <button id="downloadBtn" class="download">
+      ↓ UNDUH POWERPOINT (.PPTX)
+    </button>
+  </section>
+
+  <p class="disclaimer">
+    AI PPTX Generator Pro — Versi generator dasar.
+    Integrasi AI otomatis akan ditambahkan pada tahap berikutnya.
+  </p>
+
+</main>
+
+<footer>
+  AI PPTX Generator Pro © 2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="app.js"></script>
+
 </body>
 </html>
