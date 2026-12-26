@@ -1,5 +1,5 @@
 
-const pptxgen = window.PptxGenJS;
+const pptxgen = window.pptxgen;
 
 const form = document.getElementById("generatorForm");
 const downloadBtn = document.getElementById("downloadBtn");
@@ -20,13 +20,13 @@ if (form) {
       return;
     }
 
-    if (!window.PptxGenJS) {
+    if (!window.pptxgen.) {
       alert("Library PowerPoint belum berhasil dimuat.");
       return;
     }
 
     try {
-      const pptx = new window.PptxGenJS();
+      const pptx = new window.pptxgen();
 
       pptx.layout = "LAYOUT_WIDE";
       pptx.author = "AI PPTX Generator Pro";
